@@ -14,12 +14,12 @@ describe("settlementJsonWithAtlasReference", () => {
   });
 
   it("forces false when field was undefined (JSON would have omitted)", () => {
-    const out = settlementJsonWithAtlasReference({ id: "1" });
+    const out = settlementJsonWithAtlasReference<{ id: string; atlasReference?: boolean }>({ id: "1" });
     expect(out.atlasReference).toBe(false);
   });
 
   it("JSON.stringify keeps atlasReference key", () => {
-    const out = settlementJsonWithAtlasReference({ id: "1" });
+    const out = settlementJsonWithAtlasReference<{ id: string; atlasReference?: boolean }>({ id: "1" });
     const json = JSON.stringify(out);
     expect(json).toContain('"atlasReference":false');
   });

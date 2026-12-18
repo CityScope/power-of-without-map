@@ -20,11 +20,13 @@ const proportionCsv = `Country or Territory Name,Country or Territory Name2,SDG 
 const totalCsv = `Country or Territory Name,Country or Territory Name2,SDG Region,SDG Sub-Region,Total population living in slums and informal settlements (a),Data Units,Data Reference Year,Footnote
 4,Testland,Region A,Sub A,1000000,PEOPLE,2019,note1`;
 
+const findMany = vi.hoisted(() => vi.fn().mockResolvedValue([]));
+
 vi.mock("../lib/prisma", () => {
   return {
     prisma: {
       contextualIndicator: {
-        findMany: vi.fn().mockResolvedValue([]),
+        findMany,
         upsert: vi.fn().mockResolvedValue({}),
         create: vi.fn(),
         deleteMany: vi.fn(),
@@ -63,8 +65,8 @@ describe("HDX UN-Habitat CSV import mapping", () => {
 
 describe("contextual latest selection", () => {
   it("picks the latest year for national context", async () => {
-    vi.mocked(prisma.contextualIndicator.findMany).mockImplementation(async (args) => {
-      const where = (args as { where?: { indicatorName?: string } })?.where;
+    findMany.mockImplementation(async (args: { where?: { indicatorName?: string } }) => {
+      const where = args?.where;
       if (where?.indicatorName === INDICATOR_PROPORTION_URBAN_SLUMS) {
         return [
           {

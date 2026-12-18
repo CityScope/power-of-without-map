@@ -21,17 +21,20 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
+    "@mapbox/shp-write": "^0.4.3",
+    "@maphubs/tokml": "^0.6.1",
     "@prisma/client": "^6.7.0",
     "@tmcw/togeojson": "^7.1.2",
     "@turf/turf": "^7.3.5",
+    "@xmldom/xmldom": "^0.9.12",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "dxf-writer": "^1.18.4",
     "leaflet": "^1.9.4",
     "leaflet-draw": "^1.0.4",
     "lucide-react": "^1.11.0",
-    "maplibre-gl": "^5.24.0",
-    "next": "16.2.4",
+    "maplibre-gl": "^5.24.1",
+    "next": "16.5.3",
     "papaparse": "^5.5.3",
     "prisma": "^6.7.0",
     "react": "19.2.4",
@@ -42,10 +45,7 @@
     "react-map-gl": "^8.1.1",
     "recharts": "^3.8.1",
     "shapefile": "^0.6.6",
-    "shp-write": "^0.3.2",
-    "tokml": "^0.4.0",
-    "xmldom": "^0.6.0",
-    "zod": "^4.3.6"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -57,12 +57,11 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/shapefile": "^0.6.4",
-    "@types/xmldom": "^0.1.34",
     "eslint": "^9",
-    "eslint-config-next": "16.2.4",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
     "tsx": "^4.21.0",
     "typescript": "^5",
-    "vitest": "^4.1.5"
+    "vitest": "^4.1.12"
   }
 }

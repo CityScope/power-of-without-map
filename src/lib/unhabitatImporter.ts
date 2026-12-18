@@ -1,5 +1,5 @@
 import Papa from "papaparse";
-import { DOMParser } from "xmldom";
+import { DOMParser } from "@xmldom/xmldom";
 import { kml as toGeoJSON } from "@tmcw/togeojson";
 import * as shp from "shapefile";
 
@@ -44,7 +44,7 @@ export async function parseUNHabitatInput(input: {
     return json.features ?? [];
   }
   if (input.format === "kml") {
-    const dom = new DOMParser().parseFromString(input.content ?? "");
+    const dom = new DOMParser().parseFromString(input.content ?? "", "application/xml");
     const geojson = toGeoJSON(dom);
     return geojson.features ?? [];
   }
