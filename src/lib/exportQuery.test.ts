@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applySettlementFilters } from "@/lib/exportFilters";
+import { applySettlementFilters, type SettlementLike } from "@/lib/exportFilters";
 import {
   buildExportSearch,
   countryNames,
@@ -21,7 +21,7 @@ describe("export query", () => {
   });
 
   it("matches the exporter when a score is missing, zero, or below the minimum", () => {
-    const stored = [
+    const stored: (SettlementLike & { country: string })[] = [
       { country: "Mexico", calculatedScores: [{}] },
       { country: "Mexico", calculatedScores: [{ finalInformalityScore: 0, completenessScore: 0 }] },
       { country: "Mexico", calculatedScores: [{ finalInformalityScore: 0.8, completenessScore: null }] },

@@ -1,4 +1,4 @@
-import shpwrite from "shp-write";
+import { zip } from "@mapbox/shp-write";
 import { NextResponse } from "next/server";
 import { getFilteredSettlements } from "@/lib/exportFilters";
 
@@ -23,7 +23,7 @@ export async function GET(req: Request) {
     })),
   } as GeoJSON.FeatureCollection;
 
-  const buffer = shpwrite.zip(geojson);
+  const buffer = await zip<"arraybuffer">(geojson, { outputType: "arraybuffer", compression: "DEFLATE" });
   return new NextResponse(buffer, {
     headers: {
       "Content-Type": "application/zip",
